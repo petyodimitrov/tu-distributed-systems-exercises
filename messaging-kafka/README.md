@@ -3,7 +3,7 @@
 [Apache Kafka](https://en.wikipedia.org/wiki/Apache_Kafka) е Java/Scala платформа за предаване на потоци от данни посредством топици (topics).
 
 ## Технологии
-- Препочъва се използването на OpenJDK 8+.
+- Препочъва се използването на OpenJDK 17+.
 - [Apache Kafka](https://kafka.apache.org/downloads.html) - разпределена платформа за потоци от данни.
 
 ## Билд
@@ -21,23 +21,36 @@ mvnw clean package
 #### Инструкции за инсталация
 Ако инсталирате Apache Kafka ще имате възможност да разгледате административните опции, които предлага.
 1. Изтеглете и инсталирайте Java и конфигурирайте JAVA_HOME environment променливата. 
-1. Изтеглете и разархивирайте Apache Kafka от https://kafka.apache.org/downloads.html (например версия  kafka_2.13-3.3.1 е версия 3.3.1 използваща Scala 2.13). 
-   Клиентската библиотека за вързка с Kafka е за версия 3.3.1 (вижте pom.xml-а за референция), така че при избор на друга версия на Kafka може да се наложи да смените версията на библиотеката в проекта.
+1. Изтеглете и разархивирайте Apache Kafka от https://kafka.apache.org/downloads.html (например версия  kafka_2.13-4.4.0 е версия 4.4.0 използваща Scala 2.13). 
+   Клиентската библиотека за вързка с Kafka е за версия 4.4.0 (вижте pom.xml-а за референция), така че при избор на друга версия на Kafka може да се наложи да смените версията на библиотеката в проекта.
 1. Разархивирайте Apache Kafka.
 
 #### Инструкции за стартиране
 За да стартирате Apache Kafka е необходимо да се изпълнят следните команди от директория `bin\windows`. 
 За Линукс операционни системи могат да се използват скриптовете от директория `bin/`.
-1. Стартирайте Zookeeper `zookeeper-server-start.bat ..\..\config\zookeeper.properties`
-1. Стартирайте Kafka `kafka-server-start.bat ..\..\config\server.properties`
+Стартирайте Kafka:
+```
+kafka-server-start.bat ..\..\config\server.properties
+```
 
-**Забележка**: При необходимост може да промените настройките на двете приложения посредством `properties` файловете.
+> **Забележка**: При първото стартиране на Kafka 4.x преди стартиране трябва еднократно да генерирате идентификатор на клъстера и да инициализирате хранилището. За целта изпълнете:
+> ```bat
+> kafka-storage.bat random-uuid
+> kafka-storage.bat format --standalone -t <UUID> -c ..\..\config\server.properties
+> ```
+> Заменете `<UUID>` с идентификатора, изведен от първата команда.
+> При необходимост може да промените настройките на приложението посредством `properties` файловете.
+
+> **Забележка**: За промяна на версията на джава използвайте `JAVA_HOME` и `PATH` (например чрез `set "JAVA_HOME=C:\dev\jdk-17.0.12" && set "PATH=%JAVA_HOME%\bin;%PATH%"`).
+
+> **Забележка**: За по-стари версия на Kafka трябва да се стартира отделно Zookeeper (например чрез `zookeeper-server-start.bat ..\..\config\zookeeper.properties`).
+
 
 #### Тестване от командния ред
 За да потвърдите, че Apache Kafka работи, може да изпълните следните команди.
 1. Създайте топик `kafka-topics.bat --create --bootstrap-server localhost:9092 --replication-factor 1 --partitions 1 --topic test`
 1. Стартирайте консуматор на съобщения `kafka-console-consumer.bat --bootstrap-server localhost:9092 --topic test --from-beginning`
-1. Стартирайте конзолен изпращач на съобщения `kafka-console-producer.bat --broker-list localhost:9092 --topic test`
+1. Стартирайте конзолен изпращач на съобщения `kafka-console-producer.bat --bootstrap-server localhost:9092 --topic test`
 
 ### Консуматор на съобщения
 ```
