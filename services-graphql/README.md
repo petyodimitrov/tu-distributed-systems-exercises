@@ -1,4 +1,4 @@
-﻿# Демонстрация на REST уеб услуга
+# Демонстрация на GraphQL уеб услуга
 
 [GraphQL](https://en.wikipedia.org/wiki/GraphQL) е език за дефиниране на API-та за извличане и манипулация на данни. Примерът използва:
 - [Spring](https://en.wikipedia.org/wiki/Spring_Framework) за основа на сървърно приложение, 

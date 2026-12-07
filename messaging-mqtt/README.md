@@ -18,7 +18,7 @@ mvnw clean package
 ### Изисквания
 За да работи примера трябва да стартирате ActiveMQ брокер. За улеснение този пример включва вложен брокер, който може да се стартира с команда:
 ```
-java -cp target/messaging-jms-1.0-SNAPSHOT-jar-with-dependencies.jar bg.tusofia.cst.ds.mqtt.Broker
+java -cp target/messaging-mqtt-1.0-SNAPSHOT-jar-with-dependencies.jar bg.tusofia.cst.ds.mqtt.Broker
 ```
 **Забележка**: Вместо да използвате горната команда, може да стартирате клас `bg.tusofia.cst.ds.mqtt.Broker` директно от средата си за разработка.
 

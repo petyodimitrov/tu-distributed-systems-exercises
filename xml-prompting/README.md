@@ -14,7 +14,7 @@
 
 ## Билд
 ```
-mvn clean compile
+mvnw clean package
 ```
 
 ---

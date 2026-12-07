@@ -31,7 +31,7 @@ mvnw clean package
 ```
 java -cp target/messaging-amqp-1.0-SNAPSHOT-jar-with-dependencies.jar bg.tusofia.cst.ds.amqp.Receiver
 ```
-При стартиране приложението принтира `Waiting for message on queue 'test_queue'...` и започва да чака за съобщение (след пристигането на съобщение приложението го прочита и спира). 
+При стартиране приложението декларира exchange `test_exchange` от тип fanout, създава временна опашка с генерирано от брокера име, свързва я към exchange-а и принтира `Waiting for message on queue '<име на опашката>'...`. След това принтира всяко получено съобщение, докато не бъде спряно. Може да стартирате няколко консуматора едновременно - всеки от тях получава копие от всяко съобщение (publish-subscribe).
 
 **Забележка**: Вместо да използвате горната команда, може да стартирате клас `bg.tusofia.cst.ds.amqp.Receiver` директно от средата си за разработка.
 
@@ -39,7 +39,9 @@ java -cp target/messaging-amqp-1.0-SNAPSHOT-jar-with-dependencies.jar bg.tusofia
 ```
 java -cp target/messaging-amqp-1.0-SNAPSHOT-jar-with-dependencies.jar bg.tusofia.cst.ds.amqp.Sender <съобщение>
 ```
-При стартиране приложението принтира `Sending message to queue 'test_queue'...` и изпраща съобщението 10 пъти. Ако не въведете съобщение се изпраща текст "opa opa".
+При стартиране приложението принтира `Sending message <номер> to exchange 'test_exchange'...` и изпраща съобщението 10 пъти (към текста се добавя пореден номер). Ако не въведете съобщение се изпраща текст "opa opa".
+
+**Забележка**: Fanout exchange-ът не съхранява съобщения, ако към него няма свързани опашки, затова стартирайте консуматора преди производителя.
 
 **Забележка**: Вместо да използвате горната команда, може да стартирате клас `bg.tusofia.cst.ds.amqp.Sender` директно от средата си за разработка.
 
