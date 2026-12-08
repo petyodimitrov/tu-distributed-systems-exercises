@@ -14,22 +14,23 @@ public class Receiver {
         ConnectionFactory factory = new ConnectionFactory();
         factory.setHost("localhost");
 
-        Channel channel;
-        try (Connection connection = factory.newConnection()) {
-            channel = connection.createChannel();
-            channel.exchangeDeclare(Constants.EXCHANGE_NAME, BuiltinExchangeType.FANOUT);
-            String queueName = channel.queueDeclare().getQueue(); /* generates a server-named, exclusive, autodelete, non-durable queue */
-            channel.queueBind(queueName, Constants.EXCHANGE_NAME, "" /* blank routing key */);
-            System.out.println("Queue '" + queueName + "' is bound to exchange '" + Constants.EXCHANGE_NAME + "'.");
+        // not closed on purpose: basicConsume() returns immediately and messages are delivered
+        // asynchronously on the connection's threads, so closing it would stop the consumer
+        Connection connection = factory.newConnection();
+        Channel channel = connection.createChannel();
 
-            System.out.println("Waiting for message on queue '" + queueName + "'...");
+        channel.exchangeDeclare(Constants.EXCHANGE_NAME, BuiltinExchangeType.FANOUT);
+        String queueName = channel.queueDeclare().getQueue(); /* generates a server-named, exclusive, autodelete, non-durable queue */
+        channel.queueBind(queueName, Constants.EXCHANGE_NAME, "" /* blank routing key */);
+        System.out.println("Queue '" + queueName + "' is bound to exchange '" + Constants.EXCHANGE_NAME + "'.");
 
-            DeliverCallback deliverCallback = (consumerTag, delivery) -> {
-                String message = new String(delivery.getBody(), StandardCharsets.UTF_8);
-                System.out.println("Received message '" + message + "'");
-            };
-            channel.basicConsume(queueName, true /* auto ack */, deliverCallback, consumerTag -> {
-            });
-        }
+        System.out.println("Waiting for message on queue '" + queueName + "'...");
+
+        DeliverCallback deliverCallback = (consumerTag, delivery) -> {
+            String message = new String(delivery.getBody(), StandardCharsets.UTF_8);
+            System.out.println("Received message '" + message + "'");
+        };
+        channel.basicConsume(queueName, true /* auto ack */, deliverCallback, consumerTag -> {
+        });
     }
 }
