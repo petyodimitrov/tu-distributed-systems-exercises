@@ -25,14 +25,11 @@
 
 ## Технологии
 - **Задължително OpenJDK 17+** (MCP Java SDK и неговият Jackson 3 слой изискват Java 17).
-- [Apache Maven 3.6+](https://maven.apache.org/)
-- [MCP Java SDK](https://github.com/modelcontextprotocol/java-sdk) 2.0.1
-- [Eclipse Jetty](https://jetty.org/) 12 (ee11) — вграден сервлет контейнер за HTTP транспорта
 - По избор: [MCP Inspector](https://github.com/modelcontextprotocol/inspector) — визуален клиент за тестване.
 
 ## Билд
 ```
-mvn clean package
+mvnw clean package
 ```
 Билдът произвежда изпълним jar с всички зависимости: `target/services-mcp.jar`.
 

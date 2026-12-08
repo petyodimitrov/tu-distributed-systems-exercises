@@ -11,7 +11,6 @@
 <img src="microservices_architecture.png" width="800" />
 
 ## Технологии
-1. Java 1.8+
 1. Docker 17+
 1. Docker Compose 1.19+
 1. Минимум 6 GB свободна оперативна памет

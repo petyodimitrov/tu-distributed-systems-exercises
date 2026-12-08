@@ -17,10 +17,12 @@ public class PersonQuery implements GraphQLQueryResolver {
         this.personService = personService;
     }
 
+    @SuppressWarnings("unused")
     public List<Person> getAllPersons(final Integer count) {
         return personService.getAllPersons(count);
     }
 
+    @SuppressWarnings("unused")
     public Optional<Person> getPerson(final int id) {
         return personService.getPerson(id);
     }

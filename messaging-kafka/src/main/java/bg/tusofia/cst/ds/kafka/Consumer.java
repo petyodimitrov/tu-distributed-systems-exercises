@@ -29,14 +29,14 @@ public class Consumer {
         List<String> topics = new ArrayList<>();
         topics.add(topic);
 
-        try (KafkaConsumer<String, String> kafkaConsumer = new KafkaConsumer<>(properties)) {
+        try (KafkaConsumer<Integer, String> kafkaConsumer = new KafkaConsumer<>(properties)) {
             kafkaConsumer.subscribe(topics);
             System.out.println("Waiting for message on topic '" + topic + "'...");
 
             while (true) {
-                ConsumerRecords<String, String> records = kafkaConsumer.poll(Duration.ofMillis(10));
-                for (ConsumerRecord<String, String> record : records) {
-                    System.out.println(String.format("Topic: '%s', Partition: '%d', Value: '%s'", record.topic(), record.partition(), record.value()));
+                ConsumerRecords<Integer, String> records = kafkaConsumer.poll(Duration.ofMillis(10));
+                for (ConsumerRecord<Integer, String> record : records) {
+                    System.out.printf("Topic: '%s', Partition: '%d', Value: '%s'%n", record.topic(), record.partition(), record.value());
                 }
             }
         }

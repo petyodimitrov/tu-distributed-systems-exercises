@@ -18,6 +18,7 @@
 
     <modules>
        <module>client-server-rmi</module>
+       <!-- Requires JDK 8 to run -->
        <module>client-server-corba</module>
 	   <module>xml</module>
        <module>xml-prompting</module>
@@ -25,7 +26,6 @@
 	   <module>services-rest</module>
 	   <module>services-graphql</module>
        <module>services-grpc</module>
-       <!-- Requires JDK 17+ -->
        <module>services-mcp</module>
 	   <module>messaging-jms</module>
 	   <module>messaging-amqp</module>
@@ -33,7 +33,7 @@
 	   <module>messaging-kafka</module>
        <module>esb-camel</module>
 
-       <!-- Ignore because Mule ESB is not free for use -->
+       <!-- Ignore because Mule ESB is not free for use anymore -->
        <!-- <module>esb-mule</module>-->
 
        <!-- Disable due to slow build -->

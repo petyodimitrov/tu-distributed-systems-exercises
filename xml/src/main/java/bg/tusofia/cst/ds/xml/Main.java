@@ -41,7 +41,7 @@ public class Main {
 
     public static void main(String[] args) {
         if (args.length == 0) {
-            throw new IllegalArgumentException("Missing command. Supported commands: " + commands.keySet().toString() + ", or all");
+            throw new IllegalArgumentException("Missing command. Supported commands: " + commands.keySet() + ", or all");
         }
 
         Class<?> clazz = commands.get(args[0]);

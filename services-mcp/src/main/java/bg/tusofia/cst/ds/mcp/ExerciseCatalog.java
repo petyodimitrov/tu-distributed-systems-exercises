@@ -19,7 +19,7 @@ final class ExerciseCatalog {
      * A single demo project.
      *
      * @param id         identifier, equal to the directory name in the repository
-     * @param title      human readable title
+     * @param title      human-readable title
      * @param technology the distributed systems technology being demonstrated
      * @param summary    short description of what the example shows
      */
@@ -39,6 +39,8 @@ final class ExerciseCatalog {
                 "Language independent remote objects described in IDL and published through an ORB naming service.");
         add("xml", "XML processing", "DOM, SAX, JAXB, XSLT",
                 "Parsing, binding, validating and transforming XML documents - the data formats behind SOAP.");
+        add("xml-prompting", "XML structured LLM prompts", "XML / Anthropic Java SDK",
+                "Structuring a prompt to Claude with XML tags and parsing the tagged response of an automated code review.");
         add("services-soap", "SOAP web service", "JAX-WS / WSDL",
                 "Contract first web service described by WSDL and invoked over SOAP envelopes.");
         add("services-rest", "REST web service", "JAX-RS / Spring Web",

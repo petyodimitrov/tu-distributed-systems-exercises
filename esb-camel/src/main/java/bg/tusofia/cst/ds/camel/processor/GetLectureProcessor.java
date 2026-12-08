@@ -5,7 +5,7 @@ import org.apache.camel.Processor;
 
 public class GetLectureProcessor implements Processor {
 
-    public void process(Exchange exchange) throws Exception {
+    public void process(Exchange exchange) {
         System.out.println(exchange.getIn().getBody(String.class));
     }
 

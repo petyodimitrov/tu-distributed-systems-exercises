@@ -3,7 +3,6 @@
 [Apache Kafka](https://en.wikipedia.org/wiki/Apache_Kafka) е Java/Scala платформа за предаване на потоци от данни посредством топици (topics).
 
 ## Технологии
-- Препочъва се използването на OpenJDK 17+.
 - [Apache Kafka](https://kafka.apache.org/downloads.html) - разпределена платформа за потоци от данни.
 
 ## Билд

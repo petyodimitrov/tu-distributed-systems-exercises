@@ -7,9 +7,6 @@
 Заявките се изпращат чрез официалния [Anthropic Java SDK](https://github.com/anthropics/anthropic-sdk-java).
 
 ## Изисквания
-
-- Java 8 или по-нова версия
-- [Maven](https://maven.apache.org/)
 - API ключ за Claude, създаден в [Claude Console](https://platform.claude.com/)
 
 ## Билд

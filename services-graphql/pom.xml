@@ -26,6 +26,8 @@
 
         <graphql.spring.version>5.0.2</graphql.spring.version>
         <graphql.tools.version>5.2.4</graphql.tools.version>
+        <!-- overrides the version from the Spring Boot parent, which does not work on JDK 16+ -->
+        <lombok.version>1.18.30</lombok.version>
     </properties>
 
     <dependencies>

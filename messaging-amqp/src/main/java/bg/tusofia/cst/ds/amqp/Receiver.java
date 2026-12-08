@@ -14,21 +14,22 @@ public class Receiver {
         ConnectionFactory factory = new ConnectionFactory();
         factory.setHost("localhost");
 
-        Connection connection = factory.newConnection(); // not closed on purpose
-        Channel channel = connection.createChannel();
+        Channel channel;
+        try (Connection connection = factory.newConnection()) {
+            channel = connection.createChannel();
+            channel.exchangeDeclare(Constants.EXCHANGE_NAME, BuiltinExchangeType.FANOUT);
+            String queueName = channel.queueDeclare().getQueue(); /* generates a server-named, exclusive, autodelete, non-durable queue */
+            channel.queueBind(queueName, Constants.EXCHANGE_NAME, "" /* blank routing key */);
+            System.out.println("Queue '" + queueName + "' is bound to exchange '" + Constants.EXCHANGE_NAME + "'.");
 
-        channel.exchangeDeclare(Constants.EXCHANGE_NAME, BuiltinExchangeType.FANOUT);
-        String queueName = channel.queueDeclare().getQueue(); /* generates a server-named, exclusive, autodelete, non-durable queue */
-        channel.queueBind(queueName, Constants.EXCHANGE_NAME, "" /* blank routing key */);
-        System.out.println("Queue '" + queueName + "' is bound to exchange '" + Constants.EXCHANGE_NAME + "'.");
+            System.out.println("Waiting for message on queue '" + queueName + "'...");
 
-        System.out.println("Waiting for message on queue '" + queueName + "'...");
-
-        DeliverCallback deliverCallback = (consumerTag, delivery) -> {
-            String message = new String(delivery.getBody(), StandardCharsets.UTF_8);
-            System.out.println("Received message '" + message + "'");
-        };
-        channel.basicConsume(queueName, true /* auto ack */, deliverCallback, consumerTag -> {
-        });
+            DeliverCallback deliverCallback = (consumerTag, delivery) -> {
+                String message = new String(delivery.getBody(), StandardCharsets.UTF_8);
+                System.out.println("Received message '" + message + "'");
+            };
+            channel.basicConsume(queueName, true /* auto ack */, deliverCallback, consumerTag -> {
+            });
+        }
     }
 }

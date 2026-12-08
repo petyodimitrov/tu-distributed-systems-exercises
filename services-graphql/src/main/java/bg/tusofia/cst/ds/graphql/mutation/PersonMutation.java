@@ -14,6 +14,7 @@ public class PersonMutation implements GraphQLMutationResolver {
         this.personService = personService;
     }
 
+    @SuppressWarnings("unused")
     public Person createPerson(final String name, final int age) {
         return personService.createPerson(name, age);
     }

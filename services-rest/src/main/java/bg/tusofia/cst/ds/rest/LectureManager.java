@@ -10,11 +10,11 @@ import java.util.Map;
 
 class LectureManager {
 
-    private static Map<Integer, Lecture> lectures;
+    private static final Map<Integer, Lecture> lectures;
     private static int counter = 0;
 
     static {
-        lectures = Collections.synchronizedMap(new HashMap<Integer, Lecture>());
+        lectures = Collections.synchronizedMap(new HashMap<>());
         lectures.put(++counter, new Lecture(Integer.toString(counter), "Introduction", 50, new Date()));
         lectures.put(++counter, new Lecture(Integer.toString(counter), "XML", 100, new Date()));
         lectures.put(++counter, new Lecture(Integer.toString(counter), "SOAP", 90, new Date()));
@@ -32,11 +32,11 @@ class LectureManager {
         return lectures.values();
     }
 
-    static Lecture addInstance(Lecture lecture) {
+    static void addInstance(Lecture lecture) {
         synchronized (Lecture.class) {
             int tempCounter = ++counter;
             lecture.setId(Integer.toString(tempCounter));
-            return lectures.put(tempCounter, lecture);
+            lectures.put(tempCounter, lecture);
         }
     }
 

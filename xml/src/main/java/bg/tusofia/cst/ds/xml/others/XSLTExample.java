@@ -11,7 +11,7 @@ import javax.xml.transform.stream.StreamSource;
 import java.io.InputStream;
 
 /**
- * Shows how to transforms an XML document via XSLT.
+ * Shows how to transform an XML document via XSLT.
  */
 public class XSLTExample {
 

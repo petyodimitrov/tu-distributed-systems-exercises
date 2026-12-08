@@ -13,7 +13,6 @@ public class Lecture {
     }
 
     public Lecture(String title, int slideCount, Date createdOn) {
-        this.id = id;
         this.title = title;
         this.slideCount = slideCount;
         this.createdOn = createdOn;

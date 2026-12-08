@@ -10,10 +10,10 @@ import org.apache.camel.component.jackson.JacksonDataFormat;
 
 public class SimpleRouteBuilder extends RouteBuilder {
 
-    private JacksonDataFormat jsonDataFormat = new JacksonDataFormat(Lecture.class);
+    private final JacksonDataFormat jsonDataFormat = new JacksonDataFormat(Lecture.class);
 
     @Override
-    public void configure() throws Exception {
+    public void configure() {
         // route for REST GET Call
         from("file:./get?noop=true").setHeader(Exchange.HTTP_METHOD, simple("GET"))
                 .to("http://localhost:9998/lectures/1").process(new GetLectureProcessor());

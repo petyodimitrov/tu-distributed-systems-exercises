@@ -9,6 +9,7 @@ public class Lecture {
     private int slideCount;
     private Date createdOn;
 
+    @SuppressWarnings("unused")
     public Lecture() {
     }
 

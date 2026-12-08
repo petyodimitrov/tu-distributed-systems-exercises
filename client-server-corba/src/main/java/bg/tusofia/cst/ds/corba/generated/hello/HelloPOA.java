@@ -8,7 +8,7 @@ package bg.tusofia.cst.ds.corba.generated.hello;
 * Wednesday, December 4, 2019 12:49:22 AM EET
 */
 
-@SuppressWarnings({"deprecation", "unchecked"})
+@SuppressWarnings({"unchecked"})
 public abstract class HelloPOA extends org.omg.PortableServer.Servant
  implements bg.tusofia.cst.ds.corba.generated.hello.HelloOperations, org.omg.CORBA.portable.InvokeHandler
 {
@@ -18,8 +18,8 @@ public abstract class HelloPOA extends org.omg.PortableServer.Servant
   private static java.util.Hashtable _methods = new java.util.Hashtable ();
   static
   {
-    _methods.put ("sayHello", new java.lang.Integer (0));
-    _methods.put ("shutdown", new java.lang.Integer (1));
+    _methods.put ("sayHello", 0);
+    _methods.put ("shutdown", 1);
   }
 
   public org.omg.CORBA.portable.OutputStream _invoke (String $method,

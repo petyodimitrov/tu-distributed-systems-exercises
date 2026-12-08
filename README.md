@@ -6,15 +6,15 @@
 Това хранилище съдържа примерни програми използвани за демонстрация на различните концепции, технологии и архитектури представени на лекциите.
 
 ### Технологии
-- [Open JDK 8+](https://openjdk.java.net/) - основен програмен език
+- [Open JDK 17](https://openjdk.java.net/) - основен програмен език (при използване на по-нова версия на Java, може да се наложи да се направят промени в кода/библиотеките)
 - [Apache Maven 3.6+](https://maven.apache.org/) - инструмент за автоматично билдване
-- Среда за разработка (например Eclipse, IntelliJ IDEA, Netbeans)
+- Среда за разработка (например IntelliJ IDEA, Visual Studio Code, Eclipse и др.) - за по-лесно разглеждане на кода и стартиране на примерите
 
 **Забележка**: Разгледайте REАDME.md на отделните проекти за информация относно специфични технологии.
 
 ### Проекти
 1. [client-server-rmi](client-server-rmi/README.md)
-1. [client-server-corba](client-server-corba/README.md)
+1. [client-server-corba](client-server-corba/README.md) (deprecated)
 1. [xml](xml/README.md)
 1. [xml-prompting](xml-prompting/README.md)
 1. [services-soap](services-soap/README.md)

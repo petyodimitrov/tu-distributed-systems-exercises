@@ -20,15 +20,13 @@ public class StAXReadEventExample {
         XMLStreamReader reader = f.createXMLStreamReader(input);
         while (reader.hasNext()) {
             int eventType = reader.next();
-            switch (eventType) {
-                case XMLEvent.START_ELEMENT:
-                    if (reader.getLocalName().equals("length")) {
-                        String lengthUnit = reader.getAttributeValue(0);
-                        if (reader.next() == XMLEvent.CHARACTERS) {
-                            System.out.println(reader.getText() + " " + lengthUnit);
-                        }
+            if (eventType == XMLEvent.START_ELEMENT) {
+                if (reader.getLocalName().equals("length")) {
+                    String lengthUnit = reader.getAttributeValue(0);
+                    if (reader.next() == XMLEvent.CHARACTERS) {
+                        System.out.println(reader.getText() + " " + lengthUnit);
                     }
-                    break;
+                }
             }
         }
     }

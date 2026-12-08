@@ -1,6 +1,5 @@
 package bg.tusofia.cst.ds.jms;
 
-import org.apache.activemq.ActiveMQConnectionFactory;
 import org.apache.activemq.broker.BrokerService;
 
 /**
