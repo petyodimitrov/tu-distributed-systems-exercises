@@ -103,7 +103,7 @@
     "typescript": "3.3.4000",
     "webpack": "4.28.4",
     "webpack-cli": "3.3.0",
-    "webpack-dev-server": "3.2.1",
+    "webpack-dev-server": "6.2.0",
     "webpack-merge": "4.2.1",
     "webpack-notifier": "1.7.0",
     "workbox-webpack-plugin": "4.1.1",
